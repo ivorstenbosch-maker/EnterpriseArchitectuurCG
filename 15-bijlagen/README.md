@@ -450,13 +450,6 @@ binnen een Common Ground-architectuur.
 
 <a href="https://github.com/open-zaak/open-notificaties" target="_blank" rel="noopener noreferrer">**https://github.com/open-zaak/open-notificaties**</a>
 
-**OpenArchiefbeheer**
-
-Component voor recordmanagement en vernietigingslijsten conform
-archiefwet- en ZGW-principes.
-
-<a href="https://github.com/maykinmedia/open-archiefbeheer" target="_blank" rel="noopener noreferrer">**https://github.com/maykinmedia/open-archiefbeheer**</a>
-
 **Open API Framework**
 
 Gedeeld framework met basisfunctionaliteit en configuratie voor meerdere
@@ -465,6 +458,13 @@ Open-componenten.
 <a href="https://github.com/maykinmedia/open-api-framework" target="_blank" rel="noopener noreferrer">**https://github.com/maykinmedia/open-api-framework**</a>
 
 **Laag 4/5 – Interactie & Toepassingen (Portalen & UI)**
+
+**OpenArchiefbeheer**
+
+Component voor recordmanagement en vernietigingslijsten conform
+archiefwet- en ZGW-principes.
+
+<a href="https://github.com/maykinmedia/open-archiefbeheer" target="_blank" rel="noopener noreferrer">**https://github.com/maykinmedia/open-archiefbeheer**</a>
 
 **GZAC**
 
