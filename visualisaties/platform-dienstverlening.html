@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform Dienstverlening — meetmodel</title>
+<style>
+body{font:16px system-ui;color:#17283d;max-width:1100px;margin:32px auto;padding:0 20px}
+h1{font-size:30px}h2{font-size:22px}small,p{color:#536174}svg{width:100%;height:auto}
+button{font:inherit;padding:12px;border:1px solid #ccd5df;border-radius:7px;background:white;cursor:pointer;flex:1;min-width:140px}
+button[aria-pressed=true]{background:#fff4ce;border-color:#d7a000}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+section{border:1px solid #dce2e9;border-radius:10px;padding:20px;margin:20px 0}
+.bar{height:12px;background:#edf0f4;border-radius:4px;flex:1}.bar i{display:block;height:100%;border-radius:4px}
+.row{display:flex;align-items:center;gap:10px;margin:5px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd}
+label{display:block;margin:12px 0}
+@media print{button{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<h1>Van functionaliteit naar integraal dienstverleningsvermogen</h1>
+<p>Common Ground · Platform Dienstverlening · conceptueel ontwikkelmodel</p>
+<svg viewBox="0 0 900 390" role="img" aria-label="Schematische groeicurve platform versus traditioneel applicatielandschap">
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17283d"/></marker></defs>
+<path d="M65 335V25 M65 335H880" stroke="#17283d" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text transform="translate(22 180) rotate(-90)" text-anchor="middle" font-size="13">Integraal dienstverleningsvermogen</text><text x="850" y="360">Tijd</text>
+<path d="M65 220L865 160" stroke="#8993a0" stroke-width="3"/><text x="90" y="208" font-size="14">Traditioneel applicatielandschap</text>
+<path d="M65 320C180 310 300 285 390 255S480 180 540 135S720 60 850 35" fill="none" stroke="#e5b000" stroke-width="5"/><g id="points"></g>
+<rect x="90" y="35" width="310" height="100" rx="8" fill="#fff9e6" stroke="#e5b000"/>
+<text x="105" y="58" font-weight="bold">Platform Dienstverlening</text><text x="105" y="81" font-size="13">Directe functionaliteit</text><text x="105" y="101" font-size="13">+ Combinatiewaarde</text><text x="105" y="121" font-size="13">+ Generieke versterkingswaarde</text>
+<circle cx="475" cy="189" r="11" fill="none" stroke="#b8860b" stroke-width="2"/><text x="470" y="165" text-anchor="end" font-size="12">Beoogd omslagpunt</text>
+</svg>
+<small>Schematisch: geen gemeten tijdreeks, gevalideerde roadmap of vastgesteld omslagpunt.</small>
+<section><h2>Vijf hoofdvermogens · twaalf dimensies</h2><nav id="buttons"></nav>
+<label><input type="checkbox" id="scores"> Toon illustratieve scores uit het eerdere voorbeeld (geen meting)</label>
+<div id="details"></div></section>
+<section><h2>Vier beoordelingsaspecten</h2>
+<table><tr><th>Aspect</th><th>Toetsvraag</th></tr>
+<tr><td>Architecturale potentie</td><td>Wat maakt de architectuur mogelijk?</td></tr>
+<tr><td>Gerealiseerde functionaliteit</td><td>Wat is gebouwd en beschikbaar?</td></tr>
+<tr><td>Operationele volwassenheid</td><td>Wat werkt aantoonbaar in productie?</td></tr>
+<tr><td>Bewezen meerwaarde</td><td>Welke verbetering is daadwerkelijk vastgesteld?</td></tr></table></section>
+<p>Bron: Enterprisearchitectuur Common Ground &amp; Platform Dienstverlening v2.0. De clustering, curve en voorbeeldscores zijn voorgestelde operationalisaties, geen empirische resultaten.</p>
+<script>
+const groups=[
+['Dienstverleningsvermogen',[['Functionele dekking',5,3,'Dekking van BusinessServices en processen'],['Integrale dienstverlening',2,4,'Domeinoverstijgende klantreizen en omnichannel'],['Transparantie en menselijke maat',2,3,'Uitlegbaarheid en reconstrueerbaarheid']]],
+['Informatievermogen',[['Informatiekwaliteit en samenhang',2,4,'Actualiteit, brongebruik en duplicatie'],['Interoperabiliteit',3,4,'Standaardconforme API’s en aansluitdoorlooptijd']]],
+['Innovatievermogen',[['Composability en hergebruik',2,4,'Hergebruikpercentage en afnemers per service'],['Wendbaarheid en innovatie',3,4,'Doorlooptijd van wijzigingen']]],
+['Besturingsvermogen',[['Digitale autonomie en regie',2,4,'Vervangbaarheid en dataportabiliteit'],['Kwaliteit en compliance by design',3,3,'Dekking van generieke kwaliteitsvoorzieningen'],['Beheersbaarheid en continuïteit',4,3,'Beschikbaarheid, hersteltijd en beheerinspanning']]],
+['Collectief economisch vermogen',[['Maatschappelijke kosteneffectiviteit',3,3,'TCO en kosten per proces'],['Collectief ontwikkelvermogen',2,4,'Gedeelde investeringen en adoptie']]]];
+let active=0;
+const nav=document.querySelector('#buttons'),details=document.querySelector('#details'),scores=document.querySelector('#scores');
+function render(){
+[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
+details.innerHTML='<h3>'+groups[active][0]+'</h3>'+groups[active][1].map(r=>'<h4>'+r[0]+'</h4><p>Meetindicator: '+r[3]+'</p>'+(scores.checked?[1,2].map(k=>'<div class="row"><span style="width:105px;font-size:12px">'+(k===1?'Klassieke ICT':'Platform')+'</span><div class="bar"><i style="width:'+r[k]*20+'%;background:'+(k===1?'#8993a0':'#e5b000')+'"></i></div>'+r[k]+'/5</div>').join(''):'')).join('')+(scores.checked?'<small>Hypothetische scores, niet geschikt als bewijs voor het omslagpunt.</small>':'')
+}
+groups.forEach((g,i)=>{let b=document.createElement('button');b.textContent=g[0];b.onclick=()=>{active=i;render()};nav.append(b)});
+scores.onchange=render;render();
+const labels=['NLX','Signalen','Open Zaak','Haal Centraal','Open Objecten','Open Formulieren','Haven','NL Notify','IKO / Portaal','Open Product','Regels','Federatieve autorisatie','Logboek dataverwerking','Domeinregistraties'];
+const path=document.querySelector('path[stroke="#e5b000"]');const ns='http://www.w3.org/2000/svg';
+labels.forEach((s,i)=>{let p=path.getPointAtLength(path.getTotalLength()*i/(labels.length-1));let c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',5);c.setAttribute('fill','#1198ce');c.setAttribute('stroke','white');document.querySelector('#points').append(c);let t=document.createElementNS(ns,'text');t.setAttribute('x',p.x);t.setAttribute('y',p.y+(i%2?19:-12));t.setAttribute('font-size','10');t.setAttribute('text-anchor',i===0?'start':i>=12?'end':'middle');t.textContent=s;document.querySelector('#points').append(t)});
+</script>
+</body>
+</html>
